@@ -69,27 +69,30 @@
   background: var(--color-line);
 }
 
-.view-switch__input {
-  position: absolute;
-  opacity: 0;
-}
-
-.view-switch__label {
+.view-switch .ant-radio-button-wrapper {
   flex: 1;
   display: grid;
   place-items: center;
   min-height: 40px;
+  padding: 0;
+  border: 0;
   border-radius: 20px;
+  background: transparent;
+  color: var(--color-text);
   font-weight: 600;
-  cursor: pointer;
 }
 
-.view-switch__input:checked + .view-switch__label {
+.view-switch .ant-radio-button-wrapper::before {
+  display: none;
+}
+
+.view-switch .ant-radio-button-wrapper-checked {
   background: var(--color-surface);
+  color: var(--color-text);
   box-shadow: 0 1px 3px rgb(0 0 0 / 15%);
 }
 
-.view-switch__input:focus-visible + .view-switch__label {
+.view-switch .ant-radio-button-wrapper:focus-within {
   outline: 3px solid var(--color-primary);
 }
 

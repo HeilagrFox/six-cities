@@ -1,3 +1,4 @@
+import {Button, Layout, Typography} from 'antd';
 import '../../styles/pages/not-found.css';
 import type {AuthInfo} from '../../types';
 import {PageLayout} from '../../components/page-layout/page-layout';
@@ -9,7 +10,7 @@ interface NotFoundPageProps {
 export function NotFoundPage({user}: NotFoundPageProps) {
   return (
     <PageLayout user={user} favoritesCount={0}>
-      <main className="page__main">
+      <Layout.Content className="page__main">
         <section className="container not-found" aria-labelledby="not-found-title">
           <svg className="not-found__image" viewBox="0 0 240 180" aria-hidden="true">
             <ellipse className="not-found__shadow" cx="120" cy="160" rx="70" ry="10" />
@@ -19,12 +20,12 @@ export function NotFoundPage({user}: NotFoundPageProps) {
             <circle className="not-found__pin-hole" cx="120" cy="60" r="20" />
             <text className="not-found__mark" x="120" y="70" textAnchor="middle">?</text>
           </svg>
-          <h1 className="not-found__title" id="not-found-title"><span className="not-found__code">404</span>Not Found</h1>
+          <Typography.Title level={1} className="not-found__title" id="not-found-title"><span className="not-found__code">404</span>Not Found</Typography.Title>
           <p className="not-found__text">We could not find this page. It may have been moved, or the address has a typo.</p>
           <p className="not-found__text">Let’s get you back to the places to stay.</p>
-          <a className="button not-found__button" href="/">Back to main page</a>
+          <Button className="button not-found__button" type="primary" href="/">Back to main page</Button>
         </section>
-      </main>
+      </Layout.Content>
     </PageLayout>
   );
 }

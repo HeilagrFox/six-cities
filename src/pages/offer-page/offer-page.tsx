@@ -1,3 +1,4 @@
+import {Flex, Layout, Typography} from 'antd';
 import '../../styles/pages/offer.css';
 import type {AuthInfo, Offer, OfferPreview, Review} from '../../types';
 import {BookmarkButton} from '../../components/bookmark-button/bookmark-button';
@@ -27,22 +28,22 @@ export function OfferPage({offer, nearbyOffers, reviews, user}: OfferPageProps) 
 
   return (
     <PageLayout user={user} favoritesCount={favoritesCount}>
-      <main className="page__main offer">
+      <Layout.Content className="page__main offer">
         <OfferGallery images={offer.images} />
         <div className="container offer__layout">
-          <div className="offer__head">
+          <Flex className="offer__head">
             {offer.isPremium && <span className="badge offer__badge">Premium</span>}
-            <h1 className="offer__title">{offer.title}</h1>
-            <div className="offer__rating">
+            <Typography.Title level={1} className="offer__title">{offer.title}</Typography.Title>
+            <Flex className="offer__rating">
               <Rating value={offer.rating} large ariaHidden />
               <span className="offer__rating-value"><span className="visually-hidden">Rating </span>{offer.rating}</span>
-            </div>
+            </Flex>
             <ul className="offer__features">
               <li className="offer__feature offer__feature--type">{offerType}</li>
               <li className="offer__feature offer__feature--bedrooms">{pluralize(offer.bedrooms, 'Bedroom', 'Bedrooms')}</li>
               <li className="offer__feature offer__feature--adults">Max {pluralize(offer.maxAdults, 'adult', 'adults')}</li>
             </ul>
-          </div>
+          </Flex>
           <aside className="offer__aside" aria-label="Booking">
             <div className="offer-summary">
               <p className="offer-summary__price"><b>€{offer.price}</b> / night</p>
@@ -51,7 +52,7 @@ export function OfferPage({offer, nearbyOffers, reviews, user}: OfferPageProps) 
           </aside>
           <div className="offer__details">
             <section className="offer__section" aria-labelledby="goods-title">
-              <h2 className="offer__section-title" id="goods-title">What’s inside</h2>
+              <Typography.Title level={2} className="offer__section-title" id="goods-title">What’s inside</Typography.Title>
               <ul className="goods">{offer.goods.map((good) => <li className="goods__item" key={good}>{good}</li>)}</ul>
             </section>
             <OfferHost host={offer.host} description={offer.description} />
@@ -65,10 +66,10 @@ export function OfferPage({offer, nearbyOffers, reviews, user}: OfferPageProps) 
           <MapPlaceholder offers={[...nearby, offer]} activeOfferId={offer.id} />
         </section>
         <section className="container near-places" aria-labelledby="near-title">
-          <h2 className="near-places__title" id="near-title">Other places in the neighbourhood</h2>
+          <Typography.Title level={2} className="near-places__title" id="near-title">Other places in the neighbourhood</Typography.Title>
           <OffersList offers={nearby} className="places-grid near-places__list" />
         </section>
-      </main>
+      </Layout.Content>
     </PageLayout>
   );
 }

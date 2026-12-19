@@ -1,3 +1,4 @@
+import {Button, Layout, Typography} from 'antd';
 import '../../styles/pages/favorites.css';
 import {CITIES} from '../../constants/cities';
 import type {AuthInfo, OfferPreview} from '../../types';
@@ -18,19 +19,19 @@ export function FavoritesPage({offers, user}: FavoritesPageProps) {
 
   return (
     <PageLayout user={user} favoritesCount={offers.length}>
-      <main className="page__main">
+      <Layout.Content className="page__main">
         <div className={`container favorites${offers.length === 0 ? ' favorites--empty' : ''}`}>
           {offers.length === 0 ? (
             <section className="empty favorites__empty" aria-labelledby="favorites-empty-title">
               <h1 className="visually-hidden">Favorites (empty)</h1>
               <img className="empty__image" src="/img/nothing-saved.svg" width="160" height="160" alt="" />
-              <h2 className="empty__title" id="favorites-empty-title">Nothing yet saved</h2>
+              <Typography.Title level={2} className="empty__title" id="favorites-empty-title">Nothing yet saved</Typography.Title>
               <p className="empty__text">Save properties to narrow down search or plan your future trips</p>
-              <a className="button favorites__find" href="/">Find a place</a>
+              <Button className="button favorites__find" type="primary" href="/">Find a place</Button>
             </section>
           ) : (
             <>
-              <h1 className="favorites__title">Saved listing</h1>
+              <Typography.Title level={1} className="favorites__title">Saved listing</Typography.Title>
               <ul className="favorites__list">
                 {groups.map((group) => (
                   <li className="favorites__group" key={group.name}>
@@ -49,7 +50,7 @@ export function FavoritesPage({offers, user}: FavoritesPageProps) {
             </>
           )}
         </div>
-      </main>
+      </Layout.Content>
     </PageLayout>
   );
 }
