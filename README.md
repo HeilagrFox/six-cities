@@ -1,2 +1,42 @@
-# six-cities
-Six Cities — React + TypeScript course project
+# Six Cities
+
+Учебный проект сервиса аренды жилья: React, TypeScript, Vite. Проект реализуется поэтапно по заданию курса.
+
+## Требования
+
+- Node.js 24.15 или новее;
+- npm 11 или новее.
+
+## Установка и запуск
+
+```bash
+npm install
+npm start
+```
+
+Vite выведет адрес локального сервера в терминале.
+
+## Проверки
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+`typecheck` использует TypeScript 7. Пакет `typescript` с API TypeScript 6 нужен для совместимости с `typescript-eslint`.
+
+## Переменные окружения
+
+Скопируйте `.env.example` в `.env.local` и заполните значения перед подключением API и карты. Локальный файл с ключами не коммитится.
+
+## Структура
+
+- `src/styles` — адаптивные стили из вёрстки курса;
+- `public/img` — изображения и их источники;
+- `src` — код приложения и тесты;
+- `JOURNAL.md` — история разработки;
+- `QUESTIONS.md` — ответы на вопросы курса.
+
+Архитектура развивается модульно с разделением ответственности и обязательными папками из критериев: `components`, `pages`, `hooks` и `hocs`.
