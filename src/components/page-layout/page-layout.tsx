@@ -1,3 +1,4 @@
+import {Layout} from 'antd';
 import type {ReactNode} from 'react';
 import type {AuthInfo} from '../../types';
 import {Footer} from '../footer/footer';
@@ -11,10 +12,10 @@ interface PageLayoutProps {
 
 export function PageLayout({children, user, favoritesCount}: PageLayoutProps) {
   return (
-    <div className="page">
+    <Layout className="page">
       <Header user={user} favoritesCount={favoritesCount} />
       {children}
       <Footer />
-    </div>
+    </Layout>
   );
 }

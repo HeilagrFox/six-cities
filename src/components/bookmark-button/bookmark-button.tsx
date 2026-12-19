@@ -1,3 +1,4 @@
+import {Button} from 'antd';
 import {Icon, IconName} from '../icon/icon';
 
 interface BookmarkButtonProps {
@@ -10,9 +11,13 @@ export function BookmarkButton({isFavorite, className}: BookmarkButtonProps) {
   const label = isFavorite ? 'Remove from favorites' : 'Add to favorites';
 
   return (
-    <button className={classNames} type="button" aria-pressed={isFavorite}>
-      <Icon name={IconName.Bookmark} />
-      <span className="visually-hidden">{label}</span>
-    </button>
+    <Button
+      className={classNames}
+      htmlType="button"
+      shape="circle"
+      aria-label={label}
+      aria-pressed={isFavorite}
+      icon={<Icon name={IconName.Bookmark} />}
+    />
   );
 }

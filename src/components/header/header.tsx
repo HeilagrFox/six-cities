@@ -1,3 +1,4 @@
+import {Avatar, Badge, Flex} from 'antd';
 import type {AuthInfo} from '../../types';
 import {Icon, IconName} from '../icon/icon';
 import {Logo} from '../logo/logo';
@@ -10,15 +11,15 @@ interface HeaderProps {
 export function Header({user, favoritesCount}: HeaderProps) {
   return (
     <header className="header">
-      <div className="container header__inner">
+      <Flex className="container header__inner">
         <Logo />
         <nav className="user-nav" aria-label="User">
           {user ? (
             <>
               <a className="user-nav__link" href="/favorites">
-                <img className="user-nav__avatar" src={user.avatarUrl} width="32" height="32" alt="" />
+                <Avatar className="user-nav__avatar" size={32} src={user.avatarUrl} alt="" />
                 <span className="user-nav__email">{user.email}</span>
-                {favoritesCount > 0 && <span className="user-nav__count" aria-label={`Favorites: ${String(favoritesCount)}`}>{favoritesCount}</span>}
+                {favoritesCount > 0 && <Badge className="user-nav__count" count={favoritesCount} aria-label={`Favorites: ${String(favoritesCount)}`} />}
               </a>
               <a className="user-nav__link user-nav__link--signout" href="/">
                 <span className="user-nav__label">Sign out</span>
@@ -32,7 +33,7 @@ export function Header({user, favoritesCount}: HeaderProps) {
             </a>
           )}
         </nav>
-      </div>
+      </Flex>
     </header>
   );
 }

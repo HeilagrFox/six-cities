@@ -1,3 +1,4 @@
+import {Flex} from 'antd';
 import {CITIES} from '../../constants/cities';
 import type {CityName} from '../../types';
 
@@ -8,7 +9,7 @@ interface CityListProps {
 export function CityList({activeCity}: CityListProps) {
   return (
     <nav className="cities" aria-label="Cities">
-      <div className="container">
+      <Flex className="container">
         <ul className="cities__list">
           {CITIES.map((city) => (
             <li key={city.name}>
@@ -18,7 +19,7 @@ export function CityList({activeCity}: CityListProps) {
             </li>
           ))}
         </ul>
-      </div>
+      </Flex>
     </nav>
   );
 }
