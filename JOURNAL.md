@@ -277,9 +277,12 @@
 
 ## M4 `<title>` в компонентах
 
-**PR:** <!-- ссылка -->
+**PR:** [#3 M4: add document titles to page components](https://github.com/HeilagrFox/six-cities/pull/3), ветка `modern/document-metadata`.
 
 **Что сделал / как проверил / что пошло не так:**
+- Добавила `<title>` прямо в каждый компонент страницы, без библиотек: главная использует активный город, предложение — название из props, избранное — число предложений, вход и 404 — фиксированные подписи. Общий префикс вынесен в `APP_NAME`.
+- Проверила заголовки всех пяти страниц тестами, включая обязательный сценарий `OfferPage` с `mockOffer`. В браузере главная установила `document.title` в `Six Cities - Amsterdam`. `npm run lint`, `npm run typecheck`, `npm test` и `npm run build` прошли.
+- Первый тест предложения упал: jsdom не содержит `ResizeObserver`, который нужен полю отзыва Ant Design. Коммит с красным тестом — [0429d93](https://github.com/HeilagrFox/six-cities/commit/0429d93). Первая подмена объектом тоже была ошибкой, потому что библиотека вызывает API через `new`. В [fdea944](https://github.com/HeilagrFox/six-cities/commit/fdea944) добавлен класс-заглушка с `observe`, `unobserve` и `disconnect`, после чего все 12 тестов стали зелёными.
 
 ---
 
