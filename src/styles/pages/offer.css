@@ -181,10 +181,12 @@
 }
 
 /* Крупная кнопка «Избранное» - только размеры, остальное из .bookmark */
-.offer-summary__bookmark {
+.offer-summary .offer-summary__bookmark.ant-btn {
   flex-shrink: 0;
   width: 56px;
   height: 56px;
+  min-width: 56px;
+  min-height: 56px;
 }
 
 .offer-summary__bookmark svg {

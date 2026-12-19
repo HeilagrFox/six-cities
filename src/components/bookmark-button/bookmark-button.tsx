@@ -15,6 +15,7 @@ export function BookmarkButton({isFavorite, className}: BookmarkButtonProps) {
       className={classNames}
       htmlType="button"
       shape="circle"
+      style={{minWidth: 44, minHeight: 44}}
       aria-label={label}
       aria-pressed={isFavorite}
       icon={<Icon name={IconName.Bookmark} />}
