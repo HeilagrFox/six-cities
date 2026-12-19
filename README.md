@@ -1,32 +1,42 @@
-# React + TypeScript + Vite
+# Six Cities
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Учебный проект сервиса аренды жилья: React, TypeScript, Vite. Проект реализуется поэтапно по заданию курса.
 
-Currently, two official plugins are available:
+## Требования
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 24.15 или новее;
+- npm 11 или новее.
 
-## React Compiler
+## Установка и запуск
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm start
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Vite выведет адрес локального сервера в терминале.
+
+## Проверки
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+`typecheck` использует TypeScript 7. Пакет `typescript` с API TypeScript 6 нужен для совместимости с `typescript-eslint`.
+
+## Переменные окружения
+
+Скопируйте `.env.example` в `.env.local` и заполните значения перед подключением API и карты. Локальный файл с ключами не коммитится.
+
+## Структура
+
+- `src/styles` — адаптивные стили из вёрстки курса;
+- `public/img` — изображения и их источники;
+- `src` — код приложения и тесты;
+- `JOURNAL.md` — история разработки;
+- `QUESTIONS.md` — ответы на вопросы курса.
+
+Архитектура развивается модульно с разделением ответственности и обязательными папками из критериев: `components`, `pages`, `hooks` и `hocs`.
