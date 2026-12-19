@@ -8,7 +8,7 @@
 
 ## H0 Проект на актуальном стеке
 
-**PR:** ветка `stage-1/setup`; ссылка будет добавлена после публикации ветки.
+**PR:** [#1 Stage 1: set up the current React and TypeScript stack](https://github.com/HeilagrFox/six-cities/pull/1), ветка `stage-1/setup`.
 
 **Шаги сборки (коммиты):**
 - шаблон Vite — [ae86227](https://github.com/HeilagrFox/six-cities/commit/ae86227);
