@@ -15,6 +15,14 @@ describe('OfferCard', () => {
     expect(screen.getByText('Premium')).toBeInTheDocument();
   });
 
+  it('keeps the favorite button accessible and at least 44 by 44 pixels', () => {
+    render(<OfferCard offer={premiumOffer} />);
+
+    const button = screen.getByRole('button', {name: 'Remove from favorites'});
+    expect(button).toHaveAttribute('aria-pressed', 'true');
+    expect(button).toHaveStyle({minWidth: '44px', minHeight: '44px'});
+  });
+
   it('does not render a premium badge for a regular offer', () => {
     render(<OfferCard offer={regularOffer} />);
 
