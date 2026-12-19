@@ -11,12 +11,12 @@
 **PR:** ветка `stage-1/setup`; ссылка будет добавлена после публикации ветки.
 
 **Шаги сборки (коммиты):**
-- шаблон Vite — [9c3d37e](https://github.com/HeilagrFox/six-cities/commit/9c3d37e);
-- TypeScript 7 и скрипт `typecheck` — [137f08e](https://github.com/HeilagrFox/six-cities/commit/137f08e);
-- ESLint с конфигурацией HTML Academy — [82db271](https://github.com/HeilagrFox/six-cities/commit/82db271);
-- удаление демонстрационного кода и исправление замечаний — [6946d3d](https://github.com/HeilagrFox/six-cities/commit/6946d3d);
-- Vitest и React Testing Library — [38d1b92](https://github.com/HeilagrFox/six-cities/commit/38d1b92);
-- стили и изображения из вёрстки — [c5079cc](https://github.com/HeilagrFox/six-cities/commit/c5079cc).
+- шаблон Vite — [ae86227](https://github.com/HeilagrFox/six-cities/commit/ae86227);
+- TypeScript 7 и скрипт `typecheck` — [a4cb381](https://github.com/HeilagrFox/six-cities/commit/a4cb381);
+- ESLint с конфигурацией HTML Academy — [8319453](https://github.com/HeilagrFox/six-cities/commit/8319453);
+- удаление демонстрационного кода и исправление замечаний — [c66442e](https://github.com/HeilagrFox/six-cities/commit/c66442e);
+- Vitest и React Testing Library — [5578a54](https://github.com/HeilagrFox/six-cities/commit/5578a54);
+- стили и изображения из вёрстки — [518c6a6](https://github.com/HeilagrFox/six-cities/commit/518c6a6).
 
 **Какие проблемы встретились и как решил:**
 - `create-vite` отменил создание проекта в непустой папке репозитория. Создала шаблон во временной подпапке и перенесла файлы отдельным коммитом.
