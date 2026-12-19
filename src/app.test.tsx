@@ -3,9 +3,9 @@ import {describe, expect, it} from 'vitest';
 import App from './app';
 
 describe('App', () => {
-  it('renders the application title', () => {
+  it('renders the main page', () => {
     render(<App />);
 
-    expect(screen.getByRole('heading', {name: 'Six Cities'})).toBeInTheDocument();
+    expect(screen.getByRole('heading', {name: 'Cities'})).toBeInTheDocument();
   });
 });
