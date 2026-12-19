@@ -11,7 +11,7 @@ const PIN_POSITIONS = [
 ];
 
 interface MapPlaceholderProps {
-  offers: OfferPreview[];
+  offers: Pick<OfferPreview, 'id'>[];
   activeOfferId?: string;
 }
 
