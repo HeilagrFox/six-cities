@@ -19,7 +19,7 @@ export function Header({user, favoritesCount}: HeaderProps) {
               <a className="user-nav__link" href="/favorites">
                 <Avatar className="user-nav__avatar" size={32} src={user.avatarUrl} alt="" />
                 <span className="user-nav__email">{user.email}</span>
-                {favoritesCount > 0 && <Badge className="user-nav__count" count={favoritesCount} aria-label={`Favorites: ${String(favoritesCount)}`} />}
+                {favoritesCount > 0 && <Badge className="user-nav__count" count={favoritesCount} color="#2f6fd6" aria-label={`Favorites: ${String(favoritesCount)}`} />}
               </a>
               <a className="user-nav__link user-nav__link--signout" href="/">
                 <span className="user-nav__label">Sign out</span>
