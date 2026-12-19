@@ -366,10 +366,10 @@ ol {
 }
 
 /* Активная карточка: наведение мышью или фокус с клавиатуры */
-.place-card:hover,
-.place-card:focus-within,
-.place-card--active {
-  box-shadow: 0 0 0 2px var(--color-accent), var(--shadow-card);
+.ant-card.place-card:hover,
+.ant-card.place-card:focus-within,
+.ant-card.place-card--active {
+  box-shadow: 0 0 0 2px var(--color-primary), var(--shadow-card);
 }
 
 .place-card__image-wrapper {
