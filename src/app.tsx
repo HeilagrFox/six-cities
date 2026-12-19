@@ -1,11 +1,20 @@
+import {ConfigProvider} from 'antd';
+import {CityName} from './types';
+import {mockOffers, mockUser} from './mocks';
+import {MainPage} from './pages';
+
 function App() {
   return (
-    <div className="page">
-      <main className="page__main container">
-        <h1>Six Cities</h1>
-        <p>Project setup is ready.</p>
-      </main>
-    </div>
+    <ConfigProvider
+      theme={{token: {
+        colorPrimary: '#2f6fd6',
+        colorInfo: '#2f6fd6',
+        borderRadius: 8,
+        fontFamily: 'system-ui, sans-serif',
+      }}}
+    >
+      <MainPage offers={mockOffers} activeCity={CityName.Amsterdam} user={mockUser} />
+    </ConfigProvider>
   );
 }
 
